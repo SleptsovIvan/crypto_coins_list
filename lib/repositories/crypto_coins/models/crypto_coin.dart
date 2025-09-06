@@ -1,11 +1,12 @@
-class CryptoCoin {
-  final String name;
-  final double priceInUSD;
-  final String imageUrl;
+import 'package:crypto_coins_list/repositories/crypto_coins/crypto_coins.dart';
+import 'package:equatable/equatable.dart';
 
-  CryptoCoin({
-    required this.name,
-    required this.priceInUSD,
-    required this.imageUrl,
-  });
+class CryptoCoin extends Equatable {
+  final String name;
+  final CryptoCoinDetail details;
+
+  const CryptoCoin({required this.name, required this.details});
+
+  @override
+  List<Object> get props => [name, details];
 }
