@@ -6,13 +6,22 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:talker_bloc_logger/talker_bloc_logger.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
-void main() {
+void main() async {
   final talker = TalkerFlutter.init();
   GetIt.I.registerSingleton(talker);
+
+  const cryptoCoinsBoxName = 'crypto_coins_box';
+  await Hive.initFlutter();
+
+  Hive.registerAdapter(CryptoCoinAdapter());
+  Hive.registerAdapter(CryptoCoinDetailAdapter());
+
+  final cryptoCoinsBox = await Hive.openBox<CryptoCoin>(cryptoCoinsBoxName);
 
   final dio = Dio();
   dio.interceptors.add(
@@ -31,7 +40,7 @@ void main() {
   );
 
   GetIt.I.registerLazySingleton<AbstractCoinsRepository>(
-    () => CryptoCoinsRepository(dio: dio),
+    () => CryptoCoinsRepository(dio: dio, cryptoCoinsBox: cryptoCoinsBox),
   );
 
   FlutterError.onError = (details) =>
