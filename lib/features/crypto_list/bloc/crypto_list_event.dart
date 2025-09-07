@@ -1,6 +1,6 @@
 part of 'crypto_list_bloc.dart';
 
-sealed class CryptoListEvent extends Equatable {}
+abstract class CryptoListEvent extends Equatable {}
 
 class LoadCryptoList extends CryptoListEvent {
   final Completer? completer;

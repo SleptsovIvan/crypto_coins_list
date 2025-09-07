@@ -1,6 +1,6 @@
 part of 'crypto_list_bloc.dart';
 
-sealed class CryptoListState extends Equatable {}
+abstract class CryptoListState extends Equatable {}
 
 class CryptoListInitial extends CryptoListState {
   @override
